@@ -297,6 +297,15 @@ def comment_result(api: GitHubAPI, bundle: dict) -> None:
     body = ("Verified competition submission recorded.\n\n"
             f"Team: `{bundle['team']}`. F1 Score: **{score:.6f}**.\n\n"
             "The first valid submission per team is final for this benchmark version.")
+    comments = api.request(f"/repos/{bundle['repository']}/issues/{bundle['pr_number']}/comments?per_page=100")
+    if isinstance(comments, list):
+        for comment in comments:
+            if (isinstance(comment, dict) and isinstance(comment.get("id"), int)
+                    and isinstance(comment.get("body"), str)
+                    and comment["body"].startswith("Verified competition submission recorded.")):
+                api.request(f"/repos/{bundle['repository']}/issues/comments/{comment['id']}",
+                            method="PATCH", payload={"body": body})
+                return
     api.request(f"/repos/{bundle['repository']}/issues/{bundle['pr_number']}/comments", method="POST", payload={"body": body})
 
 
@@ -321,6 +330,10 @@ def publish_result(root: Path, bundle_path: Path, api: GitHubAPI, expected_repos
         git(root, ["add", "--", *PUBLIC_PATHS], token)
         changes = git(root, ["diff", "--cached", "--quiet"], token, check=False)
         if changes.returncode == 0:
+            try:
+                comment_result(api, bundle)
+            except CIError:
+                print("Leaderboard is unchanged; the optional pull request comment could not be updated.")
             return entry
         if changes.returncode != 1:
             raise CIError("Unable to inspect leaderboard changes")
