@@ -1,0 +1,11 @@
+{
+  "team": "DL-Engr",
+  "model": "BoundaryGraph-UNet",
+  "type": "human",
+  "notes": "Residual U-Net with attention-gated skips and two learned eight-neighbour graph-attention layers; trained from scratch using public DERMA training data only.",
+  "run": {
+    "seed": 25,
+    "threads": 4,
+    "weights": "none"
+  }
+}
