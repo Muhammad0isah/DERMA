@@ -1,2 +1,3 @@
 rank,team,type,model,f1_score
-1,MuhammadIbrahimIsah,human,GridGNN-UNet,0.8875213063469007
+1,DL-Engr,human,BoundaryGraph-UNet,0.8971736222132525
+2,MuhammadIbrahimIsah,human,GridGNN-UNet,0.8875213063469007

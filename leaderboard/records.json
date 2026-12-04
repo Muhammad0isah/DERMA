@@ -19,5 +19,25 @@
     "primary_metric": "mean_foreground_f1",
     "pr_number": 1,
     "submission_sha256": "1a8012b8ceeebb27c94e3d9c99d4e25e30f7ebd5d90dc2f7d02815f44f5cdc30"
+  },
+  {
+    "timestamp_utc": "2026-12-04T14:36:56Z",
+    "benchmark_id": "derma-v1",
+    "team": "DL-Engr",
+    "type": "human",
+    "model": "BoundaryGraph-UNet",
+    "notes": "Residual U-Net with attention-gated skips and two learned eight-neighbour graph-attention layers; trained from scratch using public DERMA training data only.",
+    "run": {
+      "seed": 25,
+      "threads": 4,
+      "weights": "none"
+    },
+    "score": 0.8971736222132525,
+    "metrics": {
+      "f1_score": 0.8971736222132525
+    },
+    "primary_metric": "mean_foreground_f1",
+    "pr_number": 1,
+    "submission_sha256": "eecc799fb600f85575a57859621b10d43f7b6bdd28308c629779417ec446de83"
   }
 ]
