@@ -295,7 +295,7 @@ def git(root: Path, arguments: list[str], token: str, *, check: bool = True) -> 
 def comment_result(api: GitHubAPI, bundle: dict) -> None:
     score = float(bundle["result"]["score"])
     body = ("Verified competition submission recorded.\n\n"
-            f"Team: `{bundle['team']}`. Score: **{score:.6f}**.\n\n"
+            f"Team: `{bundle['team']}`. F1 Score: **{score:.6f}**.\n\n"
             "The first valid submission per team is final for this benchmark version.")
     api.request(f"/repos/{bundle['repository']}/issues/{bundle['pr_number']}/comments", method="POST", payload={"body": body})
 
